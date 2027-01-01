@@ -274,6 +274,40 @@ Mesmo protocolo do Abre e Vê, sem atalho:
    fora de escala, label cortado no 9:16, sombra congelada errada, disclaimer
    presente no formato casa/reforma estrutural.
 
+## 11A. Regra de qualidade herdada do Abre e Vê (Diego, 01/01/2027)
+
+Diego confirmou em 01/01/2027: **a regra de qualidade usada no Abre e Vê se
+aplica integralmente a esta frente** (interiores, construção de casa e
+construção de espaço). Sem exceção e sem atalho:
+
+- **Protocolo de Auditoria Obrigatória, zero suposições**, em três momentos:
+  início, meio e fim. Proibido escrever, editar ou aprovar código de animação
+  sem a Matriz de Evidência Técnica preenchida citando variável, hook,
+  componente e trecho exato. Só marcar aprovado com evidência real; falha cita
+  o trecho problemático e reescreve. Sem 100% aprovado, não encerra.
+- **Grade de imagens aprovada antes de renderizar.** Sem aprovação da grade
+  por Diego, sem render.
+- **Prévia rápida aprovada antes do render final.** Final 1080x1920 só depois
+  do ok de Diego na prévia.
+- **Voz padrão da conta** quando houver narração: voice ID
+  `avocado_v2:vdc_5723_pt_br`, `--language pt_BR`, gerada em **texto único por
+  lote** e cortada por vídeo. Auditoria só marca voz aprovada citando esse ID
+  e o arquivo gerado; afirmar "voz padrão" sem isso é falha.
+- **SFX pelo menos 10 dB abaixo da voz**, conferido por medição de RMS dos
+  stems antes de entregar. Efeito nunca cobre a voz; ducking forte.
+- **Loudnorm -14 LUFS**, pico até -1 dBTP, narração original muxada por cima
+  do vídeo em prévia e final, nunca confiar no áudio embutido do render.
+- **Arquivos versionados** v2, v3, v4, v5 em nome novo; apagar arquivos antigos
+  com o mesmo nome para o aparelho de Diego nunca mostrar versão em cache.
+- **Render um de cada vez**, com prioridade para a data de publicação mais
+  perto; renders paralelos disputam a máquina e atrasam tudo.
+- **Verificar o arquivo exato enviado** antes de dizer pronto: extrair frames,
+  medir áudio e conferir o arquivo final, não uma cópia anterior.
+- **Fontes confiáveis** para todo número e regra construtiva; prática de obra
+  rotulada como prática, norma como norma, catálogo como catálogo.
+- **Pedaço por pedaço com aprovação de Diego**: roteiro, grade, prévia e final
+  são gates separados; nada avança sem o ok dele.
+
 ## 12. Limites honestos
 
 - Visual é **maquete 3D premium / jogo bonito**, um degrau abaixo do fotorrealismo
