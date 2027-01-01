@@ -7,7 +7,7 @@ Registrado em 2027-01-01 para manter **100% de reprodutibilidade** entre Claude 
 - Render final `1080×1920`, `30 fps`, `H.264` (`--crf=21`, `--concurrency=2`, `--gl=angle`): **1.890 frames em ~2m21s** (**27,7 MB** final).
 
 ## 2. Áudio, Voz e Legenda Palavra a Palavra
-- **Voz:** Gemini TTS (`gemini-2.5-flash-preview-tts`, voz `Puck`), texto único em lote, remoção de silêncios longos (`silenceremove=stop_duration=0.28:stop_threshold=-40dB`) e normalização `-14 LUFS` / `-1 dBTP` via `ffmpeg`.
+- **Voz fixa padrão:** Gemini TTS (`gemini-2.5-flash-preview-tts`, voz fixa **`Charon`**, regra Diego 01/01/2027 — no piloto inicial foi usado `Puck`), texto único em lote, remoção de silêncios longos (`silenceremove=stop_duration=0.28:stop_threshold=-40dB`) e normalização `-14 LUFS` / `-1 dBTP` via `ffmpeg`.
 - **Timestamps palavra a palavra (`faster-whisper` no Windows):** passar **array numpy** via `librosa.load(wav, sr=16000, mono=True)` para `model.transcribe(audio_arr, ...)` — passar o caminho do arquivo direto falha no `av.open(..., metadata_errors=...)`.
 - **Legenda na tela (`Overlay2D.tsx`):** `BebasNeue-Regular.ttf` carregada via `@font-face` + `FontFace` gate (`delayRender`), caixa alta, amarela (`#facc15`) com contorno preto grosso a `79%` da altura, junção automática de decimais (`2,80`).
 - **Mix:** cama musical contínua (`~-20 dB` abaixo da voz) + SFX reais da biblioteca (`~-14` a `-20 dB` abaixo da voz, conferido via `ffmpeg astats`).

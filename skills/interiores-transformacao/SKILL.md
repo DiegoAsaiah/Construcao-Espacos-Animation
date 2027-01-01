@@ -318,10 +318,13 @@ construção de espaço). Sem exceção e sem atalho:
   por Diego, sem render.
 - **Prévia rápida aprovada antes do render final.** Final 1080x1920 só depois
   do ok de Diego na prévia.
-- **Voz padrão da conta** quando houver narração: voice ID
-  `avocado_v2:vdc_5723_pt_br`, `--language pt_BR`, gerada em **texto único por
-  lote** e cortada por vídeo. Auditoria só marca voz aprovada citando esse ID
-  e o arquivo gerado; afirmar "voz padrão" sem isso é falha.
+- **Voz fixa padrão da frente (regra Diego, 01/01/2027):** **`Charon`**
+  (Gemini TTS `gemini-2.5-flash-preview-tts`, português do Brasil, gerada em
+  **texto único por lote**). Auditoria só marca voz aprovada citando
+  `Charon` e o arquivo gerado; afirmar "voz padrão" sem isso é falha.
+  *(Obs.: caso use a VM Linux do Abre e Vê com `avocado_v2`, o ID legado lá
+  era `avocado_v2:vdc_5723_pt_br`, mas a voz fixa escolhida por Diego para
+  esta frente é `Charon`.)*
 - **SFX pelo menos 10 dB abaixo da voz**, conferido por medição de RMS dos
   stems antes de entregar. Efeito nunca cobre a voz; ducking forte.
 - **Loudnorm -14 LUFS**, pico até -1 dBTP, narração original muxada por cima
