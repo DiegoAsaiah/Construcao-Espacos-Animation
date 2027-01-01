@@ -407,6 +407,33 @@ a voz. Regra permanente, vale para toda produção desta frente:
   frame, tempo total de render e MB do arquivo final, com o que foi
   simplificado. Sem esses números, otimização não está aprovada.
 
+## 11C. Gate de prévia interativa em tempo real antes de qualquer render (Diego, 01/01/2027)
+
+Diego fechou em 01/01/2027: antes de renderizar o vídeo, ele assiste e
+aprova **sem render em nenhuma resolução**, para não esperar render, reprovar
+e voltar tudo. Regra permanente, vale para toda produção desta frente:
+
+- **Gate obrigatório de prévia interativa em tempo real** antes de qualquer
+  render de vídeo, em qualquer resolução: nem prévia renderizada nem final
+  saem antes desse gate.
+- A prévia é um **link/player no navegador de Diego** com a cena rodando ao
+  vivo (Remotion Player / three.js em tempo real): **play, pause e scrub na
+  timeline**, com **áudio sincronizado** (narração e SFX) à animação.
+- Diego **aprova ou reprova por beat** nessa prévia. Correção pedida volta
+  para a cena e ele revê **no mesmo link**, sem render intermediário; o ciclo
+  corrigir → rever se repete ali até o ok.
+- **Só renderizar prévia/final depois do ok de Diego na prévia interativa.**
+  Sem esse ok, nenhum render de vídeo começa, em resolução nenhuma.
+- A **grade de imagens continua antes** deste gate: roteiro aprovado → grade
+  aprovada → prévia interativa aprovada → render. A prévia interativa não
+  substitui a grade, e a grade não substitui a prévia interativa.
+- Se alguma limitação técnica impedir cena ou áudio completos no player,
+  declarar o limite a Diego antes do gate e entregar o mais próximo funcional;
+  nunca fingir que a prévia interativa é o vídeo final.
+- A matriz de auditoria ganha linha própria do gate citando o link da prévia
+  interativa, os beats aprovados/reprovados e o ok de Diego que liberou o
+  render. Sem essa evidência, render não está liberado.
+
 ## 12. Limites honestos
 
 - Visual é **maquete 3D premium / jogo bonito**, um degrau abaixo do fotorrealismo
