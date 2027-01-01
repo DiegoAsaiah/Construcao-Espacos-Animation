@@ -325,7 +325,7 @@ construção de espaço). Sem exceção e sem atalho:
 - **Pedaço por pedaço com aprovação de Diego**: roteiro, grade, prévia e final
   são gates separados; nada avança sem o ok dele.
 
-## 11B. Agentes obrigatórios de colisão, som, iluminação e textura (Diego, 01/01/2027)
+## 11B. Agentes obrigatórios de colisão, som, iluminação/textura e otimização (Diego, 01/01/2027)
 
 Diego apontou na prévia da lavanderia v5 (01/01/2027): muitas coisas se
 sobrepondo e se atravessando, e efeitos sonoros altos e sintéticos abafando
@@ -385,6 +385,27 @@ a voz. Regra permanente, vale para toda produção desta frente:
 - A matriz de auditoria ganha linha própria de iluminação/textura citando
   texturas e HDRI usados com origem, ajustes de luz aplicados e frames
   conferidos. Sem essa evidência, iluminação/textura não estão aprovadas.
+
+### Agente de otimização dedicado (obrigatório)
+
+- Toda produção tem um **agente dedicado só a otimização**, com a missão
+  explícita de **não deixar o vídeo pesado e acelerar a renderização**.
+- Audita, antes do render e no arquivo final: peso e contagem de triângulos
+  (tris) de cada asset, resolução e peso das texturas, resolução e fps do
+  render, compressão/codec/bitrate, tempo por frame medido e tamanho do
+  arquivo final.
+- Simplifica o que não aparece: decima/simplifica malha pesada, reduz
+  textura acima do que a tela mostra, remove asset fora de quadro, reaproveita
+  geometria/material e escolhe compressão eficiente — **sem perder qualidade
+  visível**. Qualidade visível é o limite: otimização que piora o frame
+  aprovado não entra.
+- Meta prática: render o mais rápido que a máquina sustenta e **arquivo
+  final leve para upload** (Short/Reel sem arquivo gigante), mantendo
+  1080×1920, 30 fps e loudness da regra quando for o final.
+- A matriz de auditoria ganha linha própria de otimização citando
+  **antes/depois de peso e tempo**: MB dos assets, tris totais, tempo por
+  frame, tempo total de render e MB do arquivo final, com o que foi
+  simplificado. Sem esses números, otimização não está aprovada.
 
 ## 12. Limites honestos
 
