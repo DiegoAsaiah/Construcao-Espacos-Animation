@@ -434,6 +434,41 @@ e voltar tudo. Regra permanente, vale para toda produção desta frente:
   interativa, os beats aprovados/reprovados e o ok de Diego que liberou o
   render. Sem essa evidência, render não está liberado.
 
+## 11D. Seguir 100% das decupagens de referência (Diego, 01/01/2027)
+
+Diego ordenou em 01/01/2027: "siga 100% das tecnicas, skills, ferammentar,
+estilo e tudo mais da decupagem". Regra permanente, vale para toda produção
+desta frente:
+
+- Toda produção de construção segue **100% das técnicas, skills, ferramentas,
+  estilo e tudo mais** registrados nos documentos de decupagem de referência
+  do repositório (ex.: `docs/decupagem-mestrezeca-lavanderia.md`,
+  `docs/decupagem-mestrezeca-banheiro.md`,
+  `docs/decupagem-mestrezeca-cama-cima.md` e decupagens futuras).
+- Isso inclui, sem exceção silenciosa: estrutura gancho → diagnóstico →
+  pivô → construção → clímax-prova → pergunta/CTA; ritmo e duração; zero
+  cortes secos e transições por whip-pan/voo de câmera; função de cada plano
+  de câmera (zenital para medida/cabimento, altura de olho para construção/uso,
+  close para defeito); objetos entrando um por frase no substantivo da fala;
+  medidas e gráficos só onde a decupagem manda; **legenda palavra a palavra,
+  caixa alta, fonte condensada pesada, amarelo com contorno, a cerca de 80%
+  da altura**; loudness, velocidade de fala e assinatura sonora; legenda do
+  post repetindo gancho, promessa e CTA.
+- **Auditoria item a item obrigatória contra os documentos de decupagem**
+  antes da grade, antes da prévia interativa e antes de qualquer render:
+  cada técnica/estilo/ferramenta da decupagem vira linha da matriz de
+  auditoria com evidência (frame, beat, timestamp, arquivo ou medição).
+  Item sem evidência é falha, não aprovação. Desvio só com justificativa
+  explícita registrada e ok de Diego; desvio silencioso é proibido.
+- **Conteúdo continua original e diferenciado por direitos autorais**: seguir
+  100% do formato/técnica/estilo não autoriza copiar roteiro, frases, voz,
+  personagem/mascote, nome, guia, footage ou assets do criador de referência.
+  Medidas, ordem dos beats, soluções, texto e cena são próprios, como na
+  regra de originalidade desta skill.
+- Decupagem nova entra no repositório e passa a valer como referência da
+  produção seguinte; técnica aprendida que não está na skill/decupagem não
+  pode ser cobrada nem esquecida — registra-se primeiro, aplica-se depois.
+
 ## 12. Limites honestos
 
 - Visual é **maquete 3D premium / jogo bonito**, um degrau abaixo do fotorrealismo
