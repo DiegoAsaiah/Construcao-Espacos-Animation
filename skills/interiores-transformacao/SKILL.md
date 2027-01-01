@@ -325,6 +325,45 @@ construção de espaço). Sem exceção e sem atalho:
 - **Pedaço por pedaço com aprovação de Diego**: roteiro, grade, prévia e final
   são gates separados; nada avança sem o ok dele.
 
+## 11B. Agentes obrigatórios de colisão e de som (Diego, 01/01/2027)
+
+Diego apontou na prévia da lavanderia v5 (01/01/2027): muitas coisas se
+sobrepondo e se atravessando, e efeitos sonoros altos e sintéticos abafando
+a voz. Regra permanente, vale para toda produção desta frente:
+
+### Agente supervisor de colisão/penetração (obrigatório)
+
+- Toda produção tem um **agente dedicado só a supervisionar colisão**:
+  revisar frames e animação procurando objetos se sobrepondo, se atravessando,
+  penetração entre peças, clipping, interseção indevida, peça passando por
+  parede/móvel/asset vizinho e encaixe que invade o espaço de outra peça.
+- Revisão em três momentos, junto do protocolo de auditoria: spec/layout
+  antes de animar, grade de frames antes do render e prévia/final frame a
+  frame nos beats de movimento (encaixe, abertura, deslize, subida).
+- **Nada entrega com atravessamento visível.** Achou penetração, corrige a
+  cena (posição, escala, trajetória, ordem de encaixe) e re-revisa; não
+  esconde com câmera nem com corte.
+- A matriz de auditoria ganha linha própria de colisão citando os frames e
+  beats conferidos e o resultado por item. Sem essa evidência, colisão não
+  está aprovada.
+
+### Agente de som dedicado (obrigatório)
+
+- Toda produção tem um **agente dedicado só ao som**: trilha, SFX, mix e
+  conferência de volume.
+- **SFX reais de biblioteca de sons**, dos materiais certos da cena: madeira
+  com madeira, metal, tecido, gaveta deslizando, porta fechando, máquina de
+  lavar, dobradiça, impacto de peça encaixando. Procurar som real
+  grátis/licenciado primeiro; **evitar som sintetizado** quando houver real
+  adequado, sintetizado só sem opção real, com justificativa registrada.
+- Origem e licença de cada som entram no manifesto de assets, igual a
+  modelo e textura.
+- **Volume controlado**: SFX bem abaixo da voz, pelo menos 10 dB abaixo por
+  RMS medido dos stems, ducking sob a narração. **A voz nunca fica abafada
+  por efeito**; efeito alto ou sintético perceptível é falha de entrega.
+- A matriz de auditoria ganha linha própria de som citando fonte/licença de
+  cada SFX, RMS voz vs. efeitos medido e loudness final.
+
 ## 12. Limites honestos
 
 - Visual é **maquete 3D premium / jogo bonito**, um degrau abaixo do fotorrealismo
