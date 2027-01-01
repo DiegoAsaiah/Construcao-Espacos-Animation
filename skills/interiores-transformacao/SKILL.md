@@ -229,6 +229,18 @@ Origem: estudo E (Poly Haven, ambientCG, Kenney, Quaternius, KayKit) e estudo A.
 - Tone mapping ACES/AgX + PMREM/HDRI 1K + sombra única congelada onde a cena é
   estática: ~80% do bonito a custo quase zero por frame (estudo de repos).
   Pós-processamento é o item mais caro em SwiftShader: só com A/B de 1 frame.
+- **Ambiente real obrigatório — proibido "cubo branco olhando pro nada"
+  (regra 01/01/2027):** toda cena de interior tem que parecer um ambiente
+  habitado, nunca uma caixa branca flutuando no vazio:
+  1. **Vista real pela janela:** céu azul visível no ângulo da câmera +
+     vizinhança/entorno (prédios, casas, árvores) + sacada/varanda, além de
+     cortina ou persiana na janela (não depender só do HDRI quando a câmera
+     olha de cima para baixo e corta o horizonte).
+  2. **Corredor externo na porta:** trecho mínimo de piso e parede fora da
+     porta para ela nunca abrir para o vazio.
+  3. **Acabamento interno completo:** parede de destaque em tom/textura
+     diferente (cimento queimado, ripado, tom areia), tapete no piso,
+     rodapé, rodateto/sanca ou faixa de teto parcial.
 
 ## 8. Otimização glTF para headless
 
@@ -343,6 +355,16 @@ a voz. Regra permanente, vale para toda produção desta frente:
 - **Nada entrega com atravessamento visível.** Achou penetração, corrige a
   cena (posição, escala, trajetória, ordem de encaixe) e re-revisa; não
   esconde com câmera nem com corte.
+- **Props ancorados no móvel-pai (regra 01/01/2027):** todo prop apoiado em
+  outro móvel (relógio, luminária, caderno, planta na bancada; cesto no
+  nicho; caixa no maleiro) **nunca usa coordenada solta no mundo** — herda
+  `x/y/z` do móvel-pai (`pai.x + offsetX`, `pai.h`). Se o móvel mudar de
+  lugar, tudo em cima acompanha automaticamente.
+- **Auditoria de AABBs obrigatória antes da grade e antes do link (regra
+  01/01/2027):** após qualquer criação ou edição de layout/cena, o supervisor
+  de colisão valida as caixas (AABBs) nos estados **fechado, abrindo e
+  aberto** *antes* de entregar a grade de imagens ou o link da prévia ao
+  vivo.
 - A matriz de auditoria ganha linha própria de colisão citando os frames e
   beats conferidos e o resultado por item. Sem essa evidência, colisão não
   está aprovada.
@@ -433,41 +455,6 @@ e voltar tudo. Regra permanente, vale para toda produção desta frente:
 - A matriz de auditoria ganha linha própria do gate citando o link da prévia
   interativa, os beats aprovados/reprovados e o ok de Diego que liberou o
   render. Sem essa evidência, render não está liberado.
-
-## 11D. Seguir 100% das decupagens de referência (Diego, 01/01/2027)
-
-Diego ordenou em 01/01/2027: "siga 100% das tecnicas, skills, ferammentar,
-estilo e tudo mais da decupagem". Regra permanente, vale para toda produção
-desta frente:
-
-- Toda produção de construção segue **100% das técnicas, skills, ferramentas,
-  estilo e tudo mais** registrados nos documentos de decupagem de referência
-  do repositório (ex.: `docs/decupagem-mestrezeca-lavanderia.md`,
-  `docs/decupagem-mestrezeca-banheiro.md`,
-  `docs/decupagem-mestrezeca-cama-cima.md` e decupagens futuras).
-- Isso inclui, sem exceção silenciosa: estrutura gancho → diagnóstico →
-  pivô → construção → clímax-prova → pergunta/CTA; ritmo e duração; zero
-  cortes secos e transições por whip-pan/voo de câmera; função de cada plano
-  de câmera (zenital para medida/cabimento, altura de olho para construção/uso,
-  close para defeito); objetos entrando um por frase no substantivo da fala;
-  medidas e gráficos só onde a decupagem manda; **legenda palavra a palavra,
-  caixa alta, fonte condensada pesada, amarelo com contorno, a cerca de 80%
-  da altura**; loudness, velocidade de fala e assinatura sonora; legenda do
-  post repetindo gancho, promessa e CTA.
-- **Auditoria item a item obrigatória contra os documentos de decupagem**
-  antes da grade, antes da prévia interativa e antes de qualquer render:
-  cada técnica/estilo/ferramenta da decupagem vira linha da matriz de
-  auditoria com evidência (frame, beat, timestamp, arquivo ou medição).
-  Item sem evidência é falha, não aprovação. Desvio só com justificativa
-  explícita registrada e ok de Diego; desvio silencioso é proibido.
-- **Conteúdo continua original e diferenciado por direitos autorais**: seguir
-  100% do formato/técnica/estilo não autoriza copiar roteiro, frases, voz,
-  personagem/mascote, nome, guia, footage ou assets do criador de referência.
-  Medidas, ordem dos beats, soluções, texto e cena são próprios, como na
-  regra de originalidade desta skill.
-- Decupagem nova entra no repositório e passa a valer como referência da
-  produção seguinte; técnica aprendida que não está na skill/decupagem não
-  pode ser cobrada nem esquecida — registra-se primeiro, aplica-se depois.
 
 ## 12. Limites honestos
 
