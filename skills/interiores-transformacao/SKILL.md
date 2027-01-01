@@ -1,0 +1,307 @@
+---
+name: interiores-transformacao
+description: Vídeos verticais de construção e transformação de espaços — interiores/marcenaria, construção de casa do zero e reforma de espaços (comercial, quintal, fachada) — em Remotion + three.js determinístico, medidas reais em mm/m, assets CC0, PBR/HDRI, encaixe exploded invertido, cotas, antes/depois. Usar quando Diego pedir vídeo de cômodo, marcenaria planejada, obra, casa do zero, reforma ou espaço transformado.
+---
+
+# Construção e Transformação de Espaços — skill própria
+
+Compilada em 2027-01-01 a partir de estudo profundo com leitura integral das fontes
+(ver `docs/estudo-a` a `estudo-f` no repositório deste projeto). Cada regra cita a
+origem. Não copiar código de terceiros sem licença compatível; absorver regras,
+arquitetura e constantes com origem registrada.
+
+## 0. Os três formatos
+
+1. **Interiores / marcenaria** — cômodo pequeno com medidas reais, antes ruim,
+   móveis planejados encaixando um a um, depois transformado, narração com opinião
+   (formato de referência: @mestrezeca_).
+2. **Construção de casa do zero** — terreno → fundação → estrutura → paredes →
+   telhado → instalações → acabamento → entrega, etapa a etapa com a regra que
+   cada etapa ensina.
+3. **Construção/reforma de espaços** — comercial, quintal, fachada, área gourmet,
+   garagem: antes/depois com a mesma câmera, fases existing/proposed
+   (origem: Floorcery, estudo F).
+
+Regra-mãe dos três: **o vídeo é função pura `spec + frame → cena`**. Nenhum editor
+pronto vira motor; dos editores absorve-se modelo de dados e validações, não o
+runtime (estudo F, veredito). Editor é interativo e orientado a relógio; render é
+determinístico por frame.
+
+## 1. Contrato de determinismo (governa tudo)
+
+Origem: skill remotion-3d (gang-of-beads, MIT) + auditoria CloudAI-X/drei (estudo A).
+
+- Tudo deriva de `useCurrentFrame()` passado como props. Acumulação, delta,
+  `performance.now`, `setAnimationLoop`, `Timer` e `useFrame` acumulativo são bug.
+- Aleatoriedade só com seed explícita: `random(seed)`, nunca `Math.random`.
+- Assets (GLTF, HDRI, fonte) com `delayRender`/`continueRender` ou gate equivalente;
+  nada de fetch remoto durante o render (preset HDRI remoto, Draco via CDN e fonte
+  remota são proibidos — decoder e fonte locais).
+- Câmera só programática, um movimento por cena.
+- Headless: `--gl=angle` (SwiftShader), concorrência baixa em 3D pesado, um render
+  de cada vez.
+- Rejeitar: WebGPU/TSL (sem GPU), label DOM (Html/CSS2D não existe no canvas),
+  resolução adaptativa, interação/XR, pós pesado por padrão.
+- Mixer de animação de asset só por seek absoluto `frame/fps` (adaptação nossa,
+  não prescrição de fonte).
+- drei: `Line` é determinístico por props (planta/cotas). `Text` suspende na fonte:
+  fonte local + `characters` + gate. `useGLTF`: Draco padrão aponta para CDN —
+  decoder local ou modelo sem Draco. `Billboard`/`ContactShadows` têm `useFrame`
+  interno de estado absoluto: só usar após teste de disparo 1×/frame com pose
+  determinística. `ContactShadows frames={1}` é proibido em reveal de construção
+  (a sombra congelaria antes da peça chegar).
+
+## 2. Spec de dados (a entrada de todo episódio)
+
+Arquitetura comum a marcenaria, planta e casa (estudos B, C, F):
+**spec → motor puro determinístico → lista plana de peças → vistas**.
+3D, cotas, quantitativos e timeline são vistas da mesma lista, nunca fontes
+paralelas de verdade.
+
+- **Unidades:** marcenaria em **mm inteiros** (Esquadro/furniture-designer);
+  planta/casa em **metros** na spec, convertendo na borda (Pascal/Fachwerk3D:
+  1 unidade = 1 m). Nunca misturar na mesma estrutura sem campo de unidade.
+- **Nós planos e tipados** em dicionário por id, não árvore de objetos vivos
+  (Pascal Editor schema, estudo F): `site → building → level → wall/slab/roof/zone`,
+  parede como segmento com aberturas filhas (`wallId + centerOffset`, peitoril,
+  largura, altura — base openPlan3D simplificada, estudo C; abertura por offset em
+  cm/mm, não fração 0–1, para a cota sair exata).
+- **Timeline fora da planta:** a spec descreve o estado final e as fases
+  (existing/proposed, etapa construtiva); o frame decide o que já entrou.
+- **`claims` com origem obrigatória:** todo número falado/mostrado (medida, prazo,
+  inclinação, bitola) carrega fonte na spec. Sem origem, não entra no roteiro.
+- **Validação no `plan()`:** motor puro valida e devolve warnings ou clamp
+  declarado (Esquadro faz clamp que conserta spec inválida; furniture-designer
+  devolve warnings — preferir warnings visíveis a conserto silencioso).
+- Separar `planHouse/planRoom` (puro, testável em Node) de `buildScene`
+  (three.js) — padrão Fachwerk3D (estudo F). Grupos nomeados por etapa para
+  desmontar/montar passo a passo (`fullFrame`).
+
+## 3. Marcenaria paramétrica (formato 1)
+
+Origem: Esquadro (MIT) e furniture-designer (MIT), leitura integral (estudo B).
+
+- Famílias: armário (colunas × faixas gaveta/porta/vão), mesa/bancada, gavetão,
+  nicho, cama planejada. Composição aberta quando a família fechada não cobre:
+  árvore fixed/flex com transform por módulo (furniture-designer).
+- **Gap de 3 mm** entre frentes (os dois motores convergem).
+- Porta: sobreposta (Esquadro) ou inset (furniture) — escolher por episódio e
+  manter; caneco de dobradiça Ø35 a 22,5 mm da borda; 2–5 dobradiças conforme
+  altura da folha; folha automática 2 se largura > 520 mm; abertura ~104°.
+- Gaveta: 12,7–13 mm por lado para corrediça; caixa ~30 mm mais baixa que a
+  frente; corrediça em múltiplos de 50 mm (150–550); curso ~70% na animação de
+  abertura (não abrir até bater).
+- Fundo 6 mm em rasgo; sistema 32 com datum único e fileira a 37 mm quando
+  prateleira regulável aparecer.
+- Ferragens, fita de borda e cavilhas **derivadas da geometria**, nunca digitadas
+  à parte — se a peça muda, a ferragem acompanha.
+- Veio da madeira com UV em mm do mundo (tile ~700 mm no viewer do Esquadro):
+  textura não estica quando o painel cresce.
+- Limites honestos: só retângulos ortogonais; sem correr/vidro/curva nos motores
+  estudados — porta de correr e vidro são construção nossa, validadas em prévia.
+- Cena de chapa/corte (nesting guilhotina, kerf 3 mm, chapa BR 2750×1840) é
+  beat opcional de "de onde sai o móvel", não obrigação.
+
+## 4. Planta, paredes e aberturas (formatos 1–3)
+
+Origem: blueprint3d-modern e openPlan3D, ambos MIT no código (estudo C).
+
+- Parede = segmento de linha de centro com espessura e altura próprias
+  (openPlan3D: padrão 15/280 cm; espessura visual mínima de 15 cm para leitura
+  em tela pequena). Planta em cm no motor de planta, convertendo na borda.
+- **Furo sem CSG:** parede 3D fatiada em caixas ao redor dos vãos (openPlan3D).
+  Determinístico, barato e filma fiada a fiada com verga/contraverga. CSG
+  (three-bvh-csg) fica fora salvo necessidade provada (estudo F).
+- Porta/janela são aberturas semânticas com tipo, não item decorativo: 8 tipos de
+  porta e 5 de janela no catálogo estudado; defaults registrados na spec.
+- Cômodo detectado por ciclo de paredes; área eixo-a-eixo **infla** o número —
+  área falada na narração usa medida interna, não a do detector.
+- Snap de autoria (grade 25 cm, fino 10 cm, magnético, 45°) é ferramenta de
+  escrita da spec, não entra no render.
+- **Assets dos planners não herdam a licença do código:** GLB/texturas do
+  blueprint3d vêm de CDN externa sem licença no repo — proibidos em vídeo.
+  openPlan3D: 204 GLB Kenney CC0 com proveniência por SHA-256 utilizáveis;
+  texturas ambientCG CC0 com proveniência declarada.
+
+## 5. Construção de casa do zero (formato 2)
+
+Origem: estudo F (Fachwerk3D, sims-house-builder, Floorcery, Offiz, Pascal
+schema; regras brasileiras com origem por regra).
+
+Sequência filmável em 12 etapas, cada uma com truque visual e regra ensinada:
+terreno/locação → fundação → estrutura → alvenaria → cobertura → instalações
+elétrica → instalações hidráulica → revestimento → esquadrias → pintura →
+marcenaria → entrega. Variante reforma: existing → demolição seletiva →
+proposed, mesma câmera no antes/depois.
+
+Regras brasileiras absorvidas (norma via fonte secundária — texto oficial ABNT
+não lido; prática rotulada como prática; municipal sem número universal):
+- Fundação depende de sondagem (NBR 6484/6122): nunca afirmar tipo de fundação
+  sem dizer "depende do solo".
+- Estrutura (NBR 6118): conceito visual apenas, **nunca dimensionamento**.
+- Verga/contraverga (NBR 8545): transpasse ≥ 20 cm (prática 30 cm); trinca a
+  45° no canto do vão é o beat visual.
+- Inclinação de telhado por catálogo da telha: cerâmica/concreto ~30%;
+  fibrocimento 6/8 mm mínimo 5°, recomendado 15° (Brasilit); metálica ~5%.
+  Telhado 2/4 águas por fórmula fechada; straight skeleton só para polígono livre.
+- Elétrica (NBR 5410): tomada a cada 5 m em sala/quarto, 3,5 m em cozinha;
+  DR 30 mA em área molhada. Alturas de tomada/interruptor são prática, não norma.
+- Esgoto (NBR 8160): declividade 2% DN≤75, 1% DN≥100; vaso DN100, pia DN50,
+  lavatório DN40; DN nunca diminui no sentido do fluxo.
+- Impermeabilização (NBR 9575) e desempenho (NBR 15575) como beats de
+  "o que ninguém vê e cobra depois".
+- Reforma (NBR 16280): plano de reforma e ART/RRT quando mexe em estrutura ou
+  sistema — dizer isso quando o episódio mostrar demolição estrutural.
+
+**Disclaimer fixo do formato:** não é projeto estrutural, elétrico ou hidráulico;
+medidas e regras são ilustrativas e obra real exige profissional responsável.
+BIM/IFC (web-ifc/That Open) só entra se houver IFC real de cliente; xeokit
+(AGPL/comercial) fora.
+
+## 6. Encaixe: exploded invertido (a assinatura visual)
+
+Origem: padrão exploded Goodhandover (MIT) invertido (estudo D).
+
+- Fórmula base: `pos = home + offset × q`, `q = ease.inOut(clamp(p×1.3 − i×0.06))`.
+  Invertida para assembly: `pos = home + offset × (1 − a_i(frame))`, offset no
+  **eixo de inserção** da peça (gaveta entra de frente, painel desce de cima,
+  bloco assenta de cima), spring com delay por **ordem construtiva**
+  (base → painéis → frentes → ferragens).
+- **Sem overshoot na translação:** overshoot penetra a peça vizinha. Clamp na
+  posição final + settle secundário (escala/rotação mínima, som de clique).
+- Duas fases por peça: viagem (rápida, anticipation) e inserção (curta, precisa),
+  depois hold. Parafuso gira `voltas = distância/passo`.
+- Stagger com sobreposição alta; labels projetados com teto de 4–7 simultâneos;
+  spread grande estoura tela vertical estreita — testar no enquadramento 9:16.
+- Peça = mesh separada com pivô sensato. Otimização que funde peças destrói o
+  formato (ver §8).
+
+## 7. Assets, materiais e luz (o "bonito" sustentável)
+
+Origem: estudo E (Poly Haven, ambientCG, Kenney, Quaternius, KayKit) e estudo A.
+
+- **Só CC0 por padrão.** CC-BY só com crédito na descrição + manifesto. NC, ND,
+  Editorial e "free" sem licença clara: fora.
+- **Poly Haven** (CC0 total; logos/renders de exemplo não são CC0; scraping
+  proibido): móveis PBR herói, texturas, HDRI de interior. API sem chave com
+  User-Agent único obrigatório; HDRI/textura 1–2K bastam (24K é inviável);
+  escala conferida por `dimensions`/`polycount`.
+- **ambientCG** (CC0 1.0, inclusive previews): superfícies — madeira, piso,
+  azulejo. ZIP com mapas; **three.js sempre NormalGL**, nunca NormalDX.
+  Sem licença dentro do ZIP: o manifesto é a prova.
+- **Kenney Furniture Kit** (CC0, 140 modelos low-poly, logo proibido): props de
+  fundo. Download humano no navegador (robots pede a agentes não ler downloads),
+  guardar LICENSE.txt.
+- **KayKit Furniture Bits FREE** (CC0, 50+ modelos, atlas 1024): alternativa
+  low-poly coesa. Versões pagas fora do padrão.
+- **Quaternius condicional:** kit pode ser CC0 ou QAL (proíbe redistribuir o
+  asset); só entra se o `.txt` dentro do zip disser CC0. Sem glTF nos packs de
+  interior: conversão FBX→GLB entra no custo.
+- Móvel planejado não existe em biblioteca: marcenaria é procedural (§3);
+  asset pronto é cama, sofá, cadeira, eletro, decoração.
+- **Manifesto de assets obrigatório** por episódio: nome, autor, URL, licença,
+  data, hash, escala aplicada. Sem manifesto, asset não entra no render.
+- PBR: `map` em sRGB; normal/roughness/metalness/AO lineares; escalar = 1 com
+  mapa; repeat = superfície ÷ tile físico; HDRI equiretangular em
+  `scene.environment` (background só se combinar com a cena).
+- Luz de interior: point/spot são candela (valores a centenas); RectAreaLight
+  para janela (sem sombra, exige init LTC); caixa de sombra direcional dimensionada
+  ao cômodo (±5 perde cômodo maior); nunca ligar/desligar luz nem alternar
+  castShadow/transparent em runtime (recompila shader); AO/lightmap assado em vez
+  de AO de tela; transmission dobra o custo dos opacos — vidro simples por padrão.
+- Tone mapping ACES/AgX + PMREM/HDRI 1K + sombra única congelada onde a cena é
+  estática: ~80% do bonito a custo quase zero por frame (estudo de repos).
+  Pós-processamento é o item mais caro em SwiftShader: só com A/B de 1 frame.
+
+## 8. Otimização glTF para headless
+
+Origem: glTF-Transform e meshoptimizer/gltfpack, MIT (estudo D).
+
+- `inspect` primeiro; defaults do `optimize` podem não servir.
+- **SwiftShader inverte a prioridade:** meshopt/Draco não melhoram framerate e
+  em CPU viram custo de decode. Otimizar tempo/frame (triângulos, draw calls,
+  overdraw, shader, sombras), não bytes. Compressão só para distribuição, por
+  último, sempre a partir do original (perda acumulativa).
+- Simplify só em peça pesada, erro 0.0001–0.001; marcenaria já é low-poly e
+  simplify come bevel/encaixe. Instance só para repetido ≥ 5. Textura ≤ 1024
+  reusada/WebP.
+- **Preservar identidade e pivô das peças:** join/flatten/fusão e poda destroem
+  o assembly. Otimizar dentro da peça, manter nomeados, conferir a árvore
+  depois de cada passo.
+
+## 9. Câmera, cotas e antes/depois
+
+- Rig declarativo próprio: shots como dados `[{frame, eye, target, fov, ease}]`,
+  spline entre shots, zoom em log, spring para assentar. Libs de damping/relógio
+  quebram o determinismo; camera-controls só para autoria de enquadramento.
+- Interior: câmera lenta, um movimento por cena, altura de olho ~1,6 m ou
+  maquete isométrica declarada; parede da frente removida/rebaixada é convenção
+  visual assumida (dollhouse), não erro.
+- Cotas: drei `Line` + `Text`/`Billboard` (após teste do §1) ou overlay 2D
+  projetado; cota externa linha+tick+rótulo (viewer do Esquadro); medida na tela
+  = medida real do parâmetro, sempre.
+- Antes/depois: clipping plane numa cena só (metade do custo) ou wipe; mesma
+  câmera, mesma luz, só o espaço muda. Personagem quadrado do Abre e Vê pode
+  viver o espaço quando o formato pedir escala humana.
+
+## 10. Roteiro, narração e som
+
+- Gancho com a dor/medida nos primeiros segundos ("quarto de 2,80 por 2,60 e a
+  cama não cabia"); cada beat de narração = uma peça/etapa entrando; número
+  falado vira cota/selo no mesmo frame.
+- Voz padrão da conta quando for Abre e Vê (voice ID travado na skill
+  abre-e-ve-formato); texto único por lote. Efeitos ≥ 10 dB abaixo da voz,
+  loudnorm ≈ −14 LUFS. Som de encaixe/clique no frame do assentamento.
+- Opinião com regra: toda afirmação técnica do roteiro tem origem em `claims`
+  (§2). Prática de obra é rotulada como prática, norma como norma, catálogo
+  como catálogo.
+
+## 11. Produção, gates e auditoria
+
+Mesmo protocolo do Abre e Vê, sem atalho:
+
+1. Spec + roteiro com fontes → aprovação de Diego.
+2. Grade de imagens (frames-chave do antes/durante/depois) → aprovação antes
+   de renderizar.
+3. Prévia rápida com som → aprovação.
+4. Render final um de cada vez, arquivo versionado (v2, v3...), antigos com
+   mesmo nome apagados.
+5. **Protocolo de Auditoria Obrigatória** (início/meio/fim) com Matriz de
+   Evidência Técnica: variável/hook/componente/trecho exato para determinismo,
+   medidas, licenças/manifesto, câmera, encaixe, voz e mix. Só marcar aprovado
+   com evidência real; falha cita o trecho e reescreve. Sem 100%, não encerra.
+6. QC frame a frame: peça penetrando vizinha, cota divergente da spec, asset
+   fora de escala, label cortado no 9:16, sombra congelada errada, disclaimer
+   presente no formato casa/reforma estrutural.
+
+## 12. Limites honestos
+
+- Visual é **maquete 3D premium / jogo bonito**, um degrau abaixo do fotorrealismo
+  archviz (path tracing com GPU). Sem iluminação global verdadeira: HDRI/AO
+  assado fingem o rebote. A cena nasce em metros reais para migrar a Cycles se
+  um dia houver GPU.
+- Motores de marcenaria estudados são repos novos/pequenos: referência validada
+  por leitura, não dependência madura. Protótipo com 3 medidas reais antes de
+  virar formato.
+- Regras ABNT absorvidas via fonte secundária; texto oficial não lido. Número
+  de norma em vídeo exige conferência da fonte primária ou rótulo de prática.
+- Não é projeto: nada aqui dimensiona estrutura, elétrica ou hidráulica.
+- Pendências que leitura não resolve (estudo A): versões instaladas vs. alvo das
+  skills, disparo de `useFrame` interno do drei por frame isolado, Suspense vs.
+  `delayRender`, tone mapping efetivo do ThreeCanvas, flag `--gl`/concorrência
+  medidos. Resolver em teste de 1 frame antes do piloto.
+
+## Fontes do estudo (leitura integral registrada nos docs)
+
+- estudo-a: remotion-3d (gang-of-beads, MIT), CloudAI-X/threejs-skills (18
+  skills, MIT), drei Line/Text/Billboard/ContactShadows/useGLTF (MIT).
+- estudo-b: Esquadro (MIT, 13/13 arquivos), furniture-designer core (MIT,
+  35 arquivos).
+- estudo-c: blueprint3d-modern core (MIT), openPlan3D schema/catálogo (MIT;
+  assets Kenney/ambientCG CC0).
+- estudo-d: exploded Goodhandover (MIT), glTF-Transform (MIT),
+  meshoptimizer/gltfpack (MIT).
+- estudo-e: Poly Haven (CC0), ambientCG (CC0), Kenney (CC0), Quaternius
+  (CC0/QAL condicional), KayKit FREE (CC0).
+- estudo-f: Fachwerk3D, threejs-sims-house-builder, Floorcery, Offiz (MIT),
+  Pascal Editor schema (MIT, renderer WebGPU fora), BIM/IFC, regras BR.
