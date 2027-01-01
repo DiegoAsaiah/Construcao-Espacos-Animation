@@ -278,8 +278,8 @@ Origem: glTF-Transform e meshoptimizer/gltfpack, MIT (estudo D).
 - Gancho com a dor/medida nos primeiros segundos ("quarto de 2,80 por 2,60 e a
   cama não cabia"); cada beat de narração = uma peça/etapa entrando; número
   falado vira cota/selo no mesmo frame.
-- Voz padrão da conta quando for Abre e Vê (voice ID travado na skill
-  abre-e-ve-formato); texto único por lote. Efeitos ≥ 10 dB abaixo da voz,
+- Voz fixa padrão: **Charon** (Google AI Studio/Gemini TTS), regra de
+  Diego em 01/01/2027; texto único por lote. Efeitos ≥ 10 dB abaixo da voz,
   loudnorm ≈ −14 LUFS. Som de encaixe/clique no frame do assentamento.
 - Opinião com regra: toda afirmação técnica do roteiro tem origem em `claims`
   (§2). Prática de obra é rotulada como prática, norma como norma, catálogo
@@ -318,13 +318,12 @@ construção de espaço). Sem exceção e sem atalho:
   por Diego, sem render.
 - **Prévia rápida aprovada antes do render final.** Final 1080x1920 só depois
   do ok de Diego na prévia.
-- **Voz fixa padrão da frente (regra Diego, 01/01/2027):** **`Charon`**
-  (Gemini TTS `gemini-2.5-flash-preview-tts`, português do Brasil, gerada em
-  **texto único por lote**). Auditoria só marca voz aprovada citando
-  `Charon` e o arquivo gerado; afirmar "voz padrão" sem isso é falha.
-  *(Obs.: caso use a VM Linux do Abre e Vê com `avocado_v2`, o ID legado lá
-  era `avocado_v2:vdc_5723_pt_br`, mas a voz fixa escolhida por Diego para
-  esta frente é `Charon`.)*
+- **Voz fixa padrão** quando houver narração (regra de Diego,
+  01/01/2027): **Charon** (Google AI Studio/Gemini TTS), pt-BR, gerada
+  em **texto único por lote** e cortada por vídeo. Substitui
+  `avocado_v2:vdc_5723_pt_br`, que não deve mais ser usada. Auditoria só
+  marca voz aprovada citando "Charon (Google AI Studio/Gemini TTS)" e o
+  arquivo gerado; afirmar "voz padrão" sem isso é falha.
 - **SFX pelo menos 10 dB abaixo da voz**, conferido por medição de RMS dos
   stems antes de entregar. Efeito nunca cobre a voz; ducking forte.
 - **Loudnorm -14 LUFS**, pico até -1 dBTP, narração original muxada por cima
