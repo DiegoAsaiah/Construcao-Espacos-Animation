@@ -180,6 +180,23 @@ Origem: padrão exploded Goodhandover (MIT) invertido (estudo D).
 
 Origem: estudo E (Poly Haven, ambientCG, Kenney, Quaternius, KayKit) e estudo A.
 
+- **REGRA (Diego, 01/01/2027): evitar procedural.** Procurar o máximo de
+  coisas grátis na internet para usar (modelos, objetos, texturas, HDRI,
+  ambiente); procedural apenas se não encontrar ou se não tiver grátis, com
+  justificativa registrada no manifesto por item (o que procurou, onde, por
+  que não serviu). Marcenaria sob medida pode ser paramétrica por ser medida
+  do projeto, mas materiais, ferragens e objetos vêm de assets grátis quando
+  existirem.
+- **Regra anti-procedural (Diego, 2027-01-01): evitar criar coisas
+  procedurais.** Procurar o máximo de assets grátis na internet e usar
+  asset pronto sempre que existir grátis com licença compatível. Procedural
+  só quando não encontrar ou não tiver grátis, com justificativa registrada
+  no manifesto por item (o que foi procurado, onde, e por que nenhum asset
+  grátis serviu). Objetos, móveis, eletros, decoração, texturas, HDRI e
+  ambiente priorizam assets grátis CC0. Exceção estrutural: marcenaria e
+  construção paramétricas por medida (§3 e §5), porque móvel planejado e
+  casa sob medida não existem em biblioteca — mesmo nesses casos, ferragens,
+  eletros, texturas e props ao redor vêm de asset grátis.
 - **Só CC0 por padrão.** CC-BY só com crédito na descrição + manifesto. NC, ND,
   Editorial e "free" sem licença clara: fora.
 - **Poly Haven** (CC0 total; logos/renders de exemplo não são CC0; scraping
@@ -200,7 +217,7 @@ Origem: estudo E (Poly Haven, ambientCG, Kenney, Quaternius, KayKit) e estudo A.
 - Móvel planejado não existe em biblioteca: marcenaria é procedural (§3);
   asset pronto é cama, sofá, cadeira, eletro, decoração.
 - **Manifesto de assets obrigatório** por episódio: nome, autor, URL, licença,
-  data, hash, escala aplicada. Sem manifesto, asset não entra no render.
+  data, hash, escala aplicada; item procedural exige justificativa de busca sem asset grátis compatível. Sem manifesto, asset não entra no render.
 - PBR: `map` em sRGB; normal/roughness/metalness/AO lineares; escalar = 1 com
   mapa; repeat = superfície ÷ tile físico; HDRI equiretangular em
   `scene.environment` (background só se combinar com a cena).
