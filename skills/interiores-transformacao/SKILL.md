@@ -325,7 +325,7 @@ construção de espaço). Sem exceção e sem atalho:
 - **Pedaço por pedaço com aprovação de Diego**: roteiro, grade, prévia e final
   são gates separados; nada avança sem o ok dele.
 
-## 11B. Agentes obrigatórios de colisão e de som (Diego, 01/01/2027)
+## 11B. Agentes obrigatórios de colisão, som, iluminação e textura (Diego, 01/01/2027)
 
 Diego apontou na prévia da lavanderia v5 (01/01/2027): muitas coisas se
 sobrepondo e se atravessando, e efeitos sonoros altos e sintéticos abafando
@@ -363,6 +363,28 @@ a voz. Regra permanente, vale para toda produção desta frente:
   por efeito**; efeito alto ou sintético perceptível é falha de entrega.
 - A matriz de auditoria ganha linha própria de som citando fonte/licença de
   cada SFX, RMS voz vs. efeitos medido e loudness final.
+
+
+### Agente de iluminação e textura dedicado (obrigatório)
+
+- Toda produção tem um **agente dedicado só a iluminação e textura**, com a
+  intenção explícita de **melhorar a qualidade o máximo possível**.
+- Ele procura as **melhores texturas grátis** disponíveis (PBR CC0: Poly
+  Haven, ambientCG e afins) para cada superfície da cena, na maior resolução
+  que o render headless sustenta, e registra origem/licença no manifesto.
+  Textura procedural ou de baixa qualidade só sem opção grátis melhor, com
+  justificativa registrada.
+- Audita, frame a frame nos takes-chave: direção e intensidade da luz,
+  sombra de contato e sombra projetada, contraste, exposição, HDRI e
+  iluminação ambiente, materiais PBR (diffuse, normal, roughness), resolução
+  e repetição/escala de textura, reflexo e saturação. Luz lavada, sombra
+  ausente ou errada, textura borrada, esticada ou repetindo de forma visível
+  são falha.
+- **Nada entrega com iluminação ou textura ruins.** Achou problema, corrige
+  (luz, HDRI, material, textura, escala) e re-revisa antes da grade/prévia.
+- A matriz de auditoria ganha linha própria de iluminação/textura citando
+  texturas e HDRI usados com origem, ajustes de luz aplicados e frames
+  conferidos. Sem essa evidência, iluminação/textura não estão aprovadas.
 
 ## 12. Limites honestos
 
