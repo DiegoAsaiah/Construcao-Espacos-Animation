@@ -1,0 +1,8 @@
+# medição e folhas de quadros
+numpy
+opencv-python
+Pillow
+# opcionais: comparar a narração com a sua voz (natural.py) e alinhar voz gravada (alinhar.py)
+# librosa
+# resemblyzer
+# faster-whisper
