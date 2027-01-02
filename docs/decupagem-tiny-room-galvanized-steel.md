@@ -23,10 +23,10 @@ Decupado em 2027-01-01 a partir do vídeo obtido via `yt-dlp` (uso interno de es
    - Bancada/mesa dobrável na janela panorâmica + mini-cozinha embutida (quadros 21–26).
 5. **Clímax de conforto noturno (48–59 s · quadros 27–28):** Projetor/tela de cinema desce na parede, luz quente acende em contraste com o azul frio da cidade lá fora.
 
-## Técnicas absorvíveis (100% viáveis no Bloodshot e no Remotion/Three.js)
+## Técnicas absorvíveis (100% viáveis no Remotion + Three.js)
 
-1. **Contraste térmico forte (frio fora × quente dentro):** cidade/céu azul frio na janela × madeira clara + LED âmbar quente dentro. No **Bloodshot (path tracing)** esse contraste fica cinematográfico de verdade.
+1. **Contraste térmico forte (frio fora × quente dentro):** cidade/céu azul frio na janela × madeira clara + LED âmbar quente dentro. Com HDRI + `pointLight` quente no Three.js, esse contraste fica cinematográfico de verdade.
 2. **Ritmo de 1 função nova a cada ~2 s:** nenhuma explicação longa — cada frase dispara uma função surpresa (cama, guarda-roupa, banheiro oculto, mesa na janela, cinema).
 3. **Estrutura antes do acabamento:** mostrar o esqueleto metálico + fixação antes da madeira aumenta muito a satisfação visual (*oddly satisfying*) e a retenção.
-4. **Porta de vidro translúcido/canelado separando zonas:** no Bloodshot, `ior: 1.52` + leve `roughness` cria divisórias de vidro hiper-realistas sem perder profundidade.
-5. **Diferencial competitivo nosso:** os vídeos virais desse formato parecem SketchUp simples; fazer o **mesmo ritmo viciante** com **path tracing PBR 2K do Bloodshot** eleva drasticamente o valor percebido e o salvamento.
+4. **Porta de vidro translúcido/canelado separando zonas:** no Three.js (`MeshPhysicalMaterial` + HDRI), divisórias de vidro criam profundidade realista sem bloquear a luz.
+5. **Diferencial competitivo nosso:** os vídeos virais desse formato parecem SketchUp simples; fazer o **mesmo ritmo viciante** com **PBR 2K + HDRI no Remotion + Three.js** eleva drasticamente o valor percebido e o salvamento.

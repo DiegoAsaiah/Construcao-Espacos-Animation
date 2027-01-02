@@ -24,10 +24,10 @@ Decupado em 2027-01-01 a partir do vídeo obtido via `yt-dlp` (uso interno de es
 6. **Reboco + madeira + acabamento externo (145–190 s · quadros 19–25):** Reboco cinza claro cobre o isolamento; esquadrias escuras, ripado de madeira e deck de entrada entram peça a peça.
 7. **Mergulho no interior pronto (190–219 s · quadros 26–28):** Câmera sai da isométrica externa e entra na varanda/sala mobiliada, fechando o arco visual da abertura.
 
-## Técnicas absorvíveis (100% viáveis no Bloodshot e no Remotion/Three.js)
+## Técnicas absorvíveis (100% viáveis no Remotion + Three.js)
 
 1. **Abrir com 1–2 s do resultado pronto** antes de limpar para o terreno vazio (gancho de curiosidade imediata para Shorts).
-2. **Lote com entorno verde constante:** grama + cerca viva ao redor do terreno inteiro mantém escala e realismo durante toda a obra (compatível com `kit/ground.blood` + `kit/lawn.blood` no Bloodshot).
+2. **Lote com entorno verde constante:** grama + cerca viva ao redor do terreno inteiro mantém escala e realismo durante toda a obra (texturas PBR CC0 + vegetação Poly Haven).
 3. **Cor-código nas camadas ocultas:** esgoto laranja, impermeabilização preta/azul-turquesa e isolamento rosa choque fazem o espectador entender instantaneamente o que está acontecendo **mesmo sem narração**.
 4. **Câmera isométrica 3/4 estável com órbita lentíssima:** o espectador nunca perde a referência espacial da planta; só no final a câmera mergulha para altura de olho no interior.
 5. **Zero cortes secos:** cada camada nasce/sobe sobre a anterior sem corte de cena.
