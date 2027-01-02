@@ -500,7 +500,7 @@ desta frente:
   produção seguinte; técnica aprendida que não está na skill/decupagem não
   pode ser cobrada nem esquecida — registra-se primeiro, aplica-se depois.
 
-## 11E. Novas decupagens (Casa 3D e Tiny Room) + opção Path Tracing GPU (01/01/2027)
+## 11E. Novas decupagens (Casa 3D e Tiny Room) e aprendizados do piloto (02/01/2027)
 
 Decupagens adicionadas ao repositório em 01/01/2027 (mantendo as 3 do
 `@mestrezeca_` intactas):
@@ -517,6 +517,17 @@ Decupagens adicionadas ao repositório em 01/01/2027 (mantendo as 3 do
   e LED âmbar quente dentro); estrutura metálica + fixação antes do revestimento;
   1 função surpresa a cada ~2 s; divisória de vidro translúcido/canelado; fecho
   noturno de conforto.
+- **Canal padrão (Diego, 02/01/2027):** vídeos de construção e reforma são
+  **sempre no canal Abre e Vê** (fila às 12:00).
+- **Sincronia exata voz ↔ legenda ↔ construção (02/01/2027):** nunca estimar
+  timestamps proporcionalmente; medir cada pausa da narração (`Charon`) com
+  `ffmpeg -af "silencedetect=noise=-35dB:d=0.12"` e travar `BEATS` e
+  `Overlay2D.tsx` nos segundos exatos das frases.
+- **SFX reais (02/01/2027):** baixar efeitos reais da biblioteca Mixkit
+  (chuveiro, água, cerâmica quebrando, gaveta, vidro) e mixar em `-14 LUFS`
+  com SFX ≥ 15 dB abaixo da voz; evitar som sintetizado.
+- **Checagem hidráulica × janela (02/01/2027):** nunca posicionar chuveiro ou
+  ducha sobre o vão da janela — instalar sempre em parede lateral cega.
 
 ## 12. Limites honestos
 
