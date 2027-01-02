@@ -511,16 +511,6 @@ Decupagens adicionadas ao repositório em 01/01/2027 (mantendo as 3 do
   e LED âmbar quente dentro); estrutura metálica + fixação antes do revestimento;
   1 função surpresa a cada ~2 s; divisória de vidro translúcido/canelado; fecho
   noturno de conforto.
-- **Motor Path Tracing alternativo em Windows + RX 9070 XT
-  (`docs/bloodshot-windows-rx9070xt.md`):** quando o objetivo for fotorrealismo
-  archviz real (vidro `ior: 1.52`, água `ior: 1.333`, reflexo físico em
-  porcelanato, LED quente e demolição física), usar o renderizador Bloodshot em
-  GPU (`wgpu` na RX 9070 XT, **2,06 s/quadro** em `540×960` + OIDN): evitar
-  campos `MatExt` exclusivos de CPU (`dielectric_priority`, `clearcoat`,
-  `transmission`, `weather`), manter o atlas PBR abaixo de **1024 MiB** (até 3
-  conjuntos 2K, omitindo `ao_2k` redundante), escala em metros com `area_light`
-  calibrada (`4–14`), nunca instanciar com escala `0.0`, e legenda amarela
-  `#facc15` com contorno preto.
 
 ## 12. Limites honestos
 
