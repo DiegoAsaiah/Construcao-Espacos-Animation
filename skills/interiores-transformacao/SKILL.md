@@ -203,6 +203,12 @@ Origem: estudo E (Poly Haven, ambientCG, Kenney, Quaternius, KayKit) e estudo A.
   proibido): móveis PBR herói, texturas, HDRI de interior. API sem chave com
   User-Agent único obrigatório; HDRI/textura 1–2K bastam (24K é inviável);
   escala conferida por `dimensions`/`polycount`.
+- **Mint 3D Models (`mintdotgg/free-3d-models`, CC0 1.0 Public Domain,
+  8.529 modelos realistas em `.glb` direto via `catalog.json`):** excelente
+  fonte complementar para itens de banheiro, cozinha e casa que não existem na
+  Poly Haven (vaso sanitário, vaso suspenso, pia de coluna, cuba de pedra,
+  torneira, ducha de chuva, saboneteira, shampoo, toalha dobrada, gabinete).
+  Sempre normalizar escala por `THREE.Box3` e conferir orientação nos frames.
 - **ambientCG** (CC0 1.0, inclusive previews): superfícies — madeira, piso,
   azulejo. ZIP com mapas; **three.js sempre NormalGL**, nunca NormalDX.
   Sem licença dentro do ZIP: o manifesto é a prova.
